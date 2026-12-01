@@ -35,6 +35,7 @@ Other ste-cli errors return the ste-cli exit status.
 ## `tools/install-ste.sh`
 
 The installer downloads the ste-cli release archive for the host platform.
+It tries a failed download 3 more times before it stops.
 It compares the archive SHA-256 with a pinned value before extraction.
 It extracts only the `ste` binary. It writes the binary to a private temporary file and renames it.
 It uses an installed binary without a new download.

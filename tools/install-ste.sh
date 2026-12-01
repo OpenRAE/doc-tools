@@ -20,6 +20,7 @@ if [[ ! -x "$DEST/ste" ]]; then
   trap 'rm -rf "$WORK"' EXIT
   ASSET="ste-$VERSION-$PLATFORM.tar.gz"
   curl --proto '=https' --fail --silent --show-error --location \
+    --retry 3 --retry-all-errors \
     "https://github.com/TudorAndrei/ste-cli/releases/download/v$VERSION/$ASSET" \
     -o "$WORK/archive.tar.gz"
   if command -v sha256sum >/dev/null 2>&1; then

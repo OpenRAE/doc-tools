@@ -8,7 +8,7 @@ Each consumer keeps its product vocabulary, contracts, exceptions, and publicati
 | Component | Interface | Dependency | Failure behavior |
 | --- | --- | --- | --- |
 | STE wrapper `tools/ste-lint.sh` | Explicit paths and ste-cli options | ste-cli binary, `.ste.yml` | No path: exit 2. Findings: exit 1. |
-| STE installer `tools/install-ste.sh` | None | GitHub release download, SHA-256 tool | Mismatch: exit 1, no binary. Unsupported platform: exit 2. |
+| STE installer `tools/install-ste.sh` | None | GitHub release download, SHA-256 tool | Download error after 3 retries or mismatch: exit 1, no binary. Unsupported platform: exit 2. |
 | Vale style `vale/DocTools/` | Vale `Packages` and `BasedOnStyles` | Consumer Vale installation | Vale reports the findings. |
 | Skill `skills/documentation/` | Claude Code plugin, Codex skill installer | Agent client | The client reports installation errors. |
 | Release workflow | Git tag and release assets | release-please, `git archive` | The workflow fails and attaches no assets. |
